@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "execution_mode": "simulation_only",
+  "workflows": [
+    {"id":"WF-001","name":"Daily transaction reconciliation","trigger":"schedule:daily","steps":["validate_input_schema","aggregate_debit_credit_totals","compare_control_totals","identify_unmatched_items","prepare_exception_report"],"approval":"operations_analyst","external_side_effects":false},
+    {"id":"WF-002","name":"Fraud alert triage","trigger":"new_alert_batch","steps":["deduplicate_alerts","prioritize_indicators","group_related_activity","prepare_case_summary"],"approval":"fraud_analyst","external_side_effects":false},
+    {"id":"WF-003","name":"AML pattern review","trigger":"monitoring_batch","steps":["evaluate_configured_indicators","attach_context","prepare_evidence_checklist"],"approval":"compliance_reviewer","external_side_effects":false},
+    {"id":"WF-004","name":"Loan portfolio monitoring","trigger":"schedule:weekly","steps":["validate_model_version","score_eligible_records","segment_risk","summarize_portfolio_change"],"approval":"credit_risk_reviewer","external_side_effects":false},
+    {"id":"WF-005","name":"Customer churn watchlist","trigger":"schedule:weekly","steps":["aggregate_permitted_engagement","score_validated_model","segment_watchlist","draft_service_insights"],"approval":"customer_service_supervisor","external_side_effects":false},
+    {"id":"WF-006","name":"Data quality monitoring","trigger":"dataset_upload","steps":["check_schema","profile_missing_values","check_duplicates","check_ranges","prepare_quality_report"],"approval":"data_steward","external_side_effects":false},
+    {"id":"WF-007","name":"Executive report pack","trigger":"schedule:monthly","steps":["aggregate_approved_kpis","attach_model_caveats","draft_management_summary"],"approval":"department_manager","external_side_effects":false},
+    {"id":"WF-008","name":"Model drift watch","trigger":"schedule:weekly","steps":["compare_feature_distributions","compare_score_distribution","check_label_metrics_when_available","create_model_risk_alert"],"approval":"model_owner","external_side_effects":false}
+  ]
+}
